@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { CONSENT_TEXT_VERSION, cleanAttribution, digits, validateLead, type LeadInput } from "@/lib/lead";
 import { bottlenecks, clientRanges } from "@/content/agencias";
+import { challenges, teamSizes } from "@/content/empresas";
 import { deliverLead, webhookConfigured } from "@/lib/integrations/webhook";
 import { capiConfigured, sendLeadEvent } from "@/lib/integrations/meta-capi";
 
@@ -12,7 +13,7 @@ import { capiConfigured, sendLeadEvent } from "@/lib/integrations/meta-capi";
  */
 const ALLOWED: Record<LeadInput["page"], { porte: readonly string[]; desafio: readonly string[] }> = {
   agencias: { porte: clientRanges, desafio: bottlenecks },
-  empresas: { porte: [], desafio: [] }, // preencher quando a LP de empresas for criada
+  empresas: { porte: teamSizes, desafio: challenges },
 };
 
 // Limite simples por IP (memória da instância). Em produção, complemente com o firewall da Vercel ou um store compartilhado.
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
   // Honeypot preenchido ou envio rápido demais: descarta em silêncio, sem entregar nem registrar conversão.
   if (input.website || (input.elapsed_ms ?? 0) < 2500) return json({ ok: true, lead_id: null, discarded: true });
 
-  const errors = validateLead(input, ALLOWED[page].porte.length ? ALLOWED[page] : undefined);
+  const errors = validateLead(input, ALLOWED[page]);
   if (Object.keys(errors).length) return json({ ok: false, error: "validation", fields: errors }, 422);
 
   if (!webhookConfigured()) return json({ ok: false, error: "not_configured" }, 503);

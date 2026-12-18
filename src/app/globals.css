@@ -466,3 +466,55 @@ form.compact .cons{font-size:12.5px}
 @media(max-width:980px){.tk article,.tk article.w{grid-column:span 3}}
 @media(max-width:640px){.tk{grid-template-columns:minmax(0,1fr)}.tk article,.tk article.w{grid-column:auto}}
 }
+
+/* ===== LP Mosaico para empresas (/empresas) ===== */
+@layer components {
+.nodes.n5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nodes.n5::before{left:10%;right:10%}
+.nodes.n5 .prog{left:10%}
+@media(max-width:860px){.nodes.n5{grid-template-columns:minmax(0,1fr)}.nodes.n5::before{left:27px;right:auto}.nodes.n5 .prog{left:27px}}
+.odot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.odot.lg{width:8px;height:8px;margin-right:0;flex:none}
+.os.pipe aside .c{gap:10px}
+.os.pipe aside .c i.odot{width:8px;height:8px;border-radius:50%}
+.os.pipe .cd small{display:block}
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:85%;align-self:flex-start;padding:8px 12px;border-radius:12px;background:#151515;border:1px solid #262626}
+.bub.me{align-self:flex-end;background:var(--or-soft);border-color:rgba(255,90,31,.25);color:#FFD9C7}
+.bub small{display:block;font-size:10.5px;color:var(--dim)}
+.cbars{display:grid;gap:10px}
+.cbars div{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:12px;font-size:12.5px;color:var(--mute)}
+.cbars .t{height:12px;border-radius:6px;background:#1c1c1c;overflow:hidden}
+.cbars .t i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--or-d),#FF7A45)}
+.mc .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center;margin-top:56px}
+@media(min-width:980px){.mc .grid{grid-template-columns:minmax(0,1.2fr) 56px minmax(0,.8fr)}}
+.srcs{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:641px){.srcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.src{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.src.main{border-color:rgba(255,90,31,.4);background:radial-gradient(400px 200px at 100% 0,rgba(255,90,31,.16),transparent 70%),var(--card)}
+.src .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.src p,.sol p{color:var(--mute);font-size:15px}
+.ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--or-soft);color:var(--or);flex:none}
+.mc .to{display:grid;place-items:center;color:var(--or)}
+@media(max-width:979px){.mc .to svg{transform:rotate(90deg)}}
+.dests{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid}
+.dest{display:flex;gap:14px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dest .ico{background:rgba(255,255,255,.06);color:var(--ink)}
+.dest b{display:block;font:600 17px/1.3 var(--head)}
+.dest span{font-size:14px;color:var(--mute)}
+.dests .ln{width:2px;height:12px;background:var(--line2);margin:0 auto}
+.sols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:56px}
+@media(min-width:861px){.sols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s,transform .3s var(--ease)}
+.sol:hover{border-color:#3a3a3a;transform:translateY(-2px)}
+.sol .top{display:flex;justify-content:space-between;align-items:center}
+.sol ul{list-style:none;margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px}
+.sol li{display:flex;gap:10px}
+.sol li svg{flex:none;color:var(--or);margin-top:3px}
+.bnf .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:56px}
+@media(min-width:980px){.bnf .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.bnf .box.dark .n{font:600 13px var(--body);color:var(--or)}
+.bnf .box.dark h3{font-size:clamp(24px,2.4vw,30px);margin-top:12px}
+.bnf .box.dark p{font-size:16px}
+.impl .box.dark .ic2{color:var(--or)}
+}

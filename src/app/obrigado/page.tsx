@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Logo } from "@/components/site/Logo";
 import { ThanksTracking } from "@/components/tracking/ThanksTracking";
+import { BackLink } from "./BackLink";
 
 export const metadata: Metadata = { title: "Solicitação recebida", robots: { index: false, follow: false } };
 
@@ -20,7 +20,7 @@ export default function ObrigadoPage() {
             <li><b>Diagnóstico</b>Mapeamos sua operação e os principais gargalos.</li>
             <li><b>Demonstração</b>Mostramos como a solução se encaixa na sua rotina.</li>
           </ol>
-          <p style={{ marginTop: 32 }}><Link className="btn ghost" href="/agencias">Voltar à página</Link></p>
+          <p style={{ marginTop: 32 }}><BackLink /></p>
         </div>
       </main>
       <ThanksTracking />
