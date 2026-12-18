@@ -103,3 +103,9 @@ Variáveis `META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `META_GRAPH_API_VERSION` e
 - [ ] Interfaces ilustrativas substituídas por capturas autorizadas, se houver
 - [ ] Cases: somente com autorização documentada
 - [ ] `NEXT_PUBLIC_SITE_MODE=production`, domínio e DNS autorizados
+
+## Planilha de leads (Google Sheets) — configuração atual
+- Planilha: "Mosaico — Leads das landing pages" (Google Drive da Mosaico). Uma linha por lead, coluna `pagina` separa agências e empresas.
+- Receptor: `docs/planilha-leads.gs` (Apps Script publicado como App da Web). A URL `/exec` vai em `LEAD_WEBHOOK_URL`.
+- Segurança: o servidor assina o corpo com HMAC-SHA256 (`LEAD_WEBHOOK_SECRET`) e envia no parâmetro `sig`; o script recusa envios sem assinatura válida.
+- GTM: `NEXT_PUBLIC_GTM_ID=GTM-MX5GWLQK` (container do site). No GTM, crie o acionador "Evento personalizado" = `generate_lead` e ligue a ele a tag da Meta (evento `Lead`) e a do GA4 (`generate_lead`). O evento só dispara após a planilha confirmar a gravação.
