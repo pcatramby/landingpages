@@ -13,6 +13,9 @@ export const hero = {
   cta: "Agendar demonstração do Mosaico OS",
   secondary: "Ver o fluxo",
   micro: "Conheça o fluxo e descubra onde sua operação pode ganhar eficiência.",
+  /** Condições da oferta exibidas no hero. Duração e gratuidade não foram definidas nos documentos: não incluir sem validação. */
+  offer: ["Diagnóstico da operação + demonstração", "Online, com a equipe Mosaico", "Para agências com cerca de 10 a 30 clientes ativos"],
+  formTitle: "Agende sua demonstração do Mosaico OS",
 };
 
 export const strip = [
@@ -23,12 +26,12 @@ export const strip = [
 ] as const;
 
 export const pains = [
-  { t: "Briefings dispersos", d: "Pedidos chegam por áudio, mensagem e e-mail, e se perdem entre conversas.", icon: "list" },
-  { t: "Aprovações demoradas", d: "Peças prontas ficam paradas esperando retorno, e o prazo aperta.", icon: "clock" },
-  { t: "Retrabalho constante", d: "Ajustes sucessivos consomem horas que não aparecem no planejamento.", icon: "redo" },
-  { t: "Dependência de pessoas-chave", d: "O conhecimento de cada cliente fica na cabeça de poucas pessoas.", icon: "user" },
-  { t: "Custos que crescem com a carteira", d: "Cada novo cliente parece exigir uma nova contratação.", icon: "trend" },
-  { t: "Pouca visibilidade de todos os clientes", d: "Acompanhar mídia, prazos e pendências exige conferência manual.", icon: "eye" },
+  { t: "Briefings dispersos", d: "Pedidos chegam por áudio, mensagem e e-mail, e se perdem entre conversas.", icon: "list", gargalo: "Briefings dispersos" },
+  { t: "Aprovações demoradas", d: "Peças prontas ficam paradas esperando retorno, e o prazo aperta.", icon: "clock", gargalo: "Aprovações demoradas" },
+  { t: "Retrabalho constante", d: "Ajustes sucessivos consomem horas que não aparecem no planejamento.", icon: "redo", gargalo: "Retrabalho e revisões" },
+  { t: "Dependência de pessoas-chave", d: "O conhecimento de cada cliente fica na cabeça de poucas pessoas.", icon: "user", gargalo: "Dependência de pessoas-chave" },
+  { t: "Custos que crescem com a carteira", d: "Cada novo cliente parece exigir uma nova contratação.", icon: "trend", gargalo: "Custo operacional" },
+  { t: "Pouca visibilidade de todos os clientes", d: "Acompanhar mídia, prazos e pendências exige conferência manual.", icon: "eye", gargalo: "Acompanhamento de mídia e dados" },
 ] as const;
 
 /** Cartões do comparativo "Sem sistema / Com Mosaico OS" (ilustrativo). */
@@ -126,4 +129,13 @@ export const clientRanges = ["1-9", "10-20", "21-30", "31+"] as const;
 export const bottlenecks = [
   "Briefings dispersos", "Aprovações demoradas", "Retrabalho e revisões", "Capacidade de produção",
   "Dependência de pessoas-chave", "Acompanhamento de mídia e dados", "Custo operacional", "Outro",
+] as const;
+
+/** "O que você leva do diagnóstico" (itens do diagnóstico definidos no Documento 06). */
+export const takeaways = [
+  { t: "Raio-x da operação", d: "Volume de marcas, peças por mês, horas de briefing e revisão, ciclos de aprovação e contas de mídia, em um só retrato.", wide: true, kind: "rows" },
+  { t: "Gargalos priorizados", d: "Onde a operação mais perde tempo hoje e o que atacar primeiro.", wide: true, kind: "rank" },
+  { t: "Demonstração aplicada", d: "O fluxo do Mosaico OS percorrido com um caso parecido com a sua rotina.", wide: false, kind: "" },
+  { t: "Estimativa de capacidade", d: "A simulação de horas liberadas refeita com os números reais da sua agência.", wide: false, kind: "" },
+  { t: "Escopo e proposta", d: "Marcas, produção, contas de mídia, suporte e prazo de implantação definidos para a sua realidade.", wide: false, kind: "" },
 ] as const;

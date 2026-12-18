@@ -6,10 +6,11 @@ import { ChaosToggle } from "@/components/agencias/ChaosToggle";
 import { FlowDemo } from "@/components/agencias/FlowDemo";
 import { Calculator } from "@/components/agencias/Calculator";
 import { LeadForm } from "@/components/agencias/LeadForm";
+import { Signals } from "@/components/agencias/Signals";
 import { PageTracking } from "@/components/tracking/PageTracking";
 import { FaqList } from "@/components/site/FaqList";
 import {
-  cases, contracting, controls, faq, finalCta, hero, implementation, indicators, modules, outcomes, pains, strip,
+  cases, contracting, controls, faq, finalCta, hero, implementation, indicators, modules, outcomes, strip, takeaways,
 } from "@/content/agencias";
 import { isPreview } from "@/lib/site";
 
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Mosaico OS para agências", description: "Do briefing à campanha, uma operação conectada e gerenciada pela Mosaico.", url: "/agencias" },
 };
 
-const SECTIONS = ["problema", "como-funciona", "simulador", "modulos", "implantacao", "evidencias", "perguntas", "diagnostico"];
+const SECTIONS = ["problema", "como-funciona", "simulador", "modulos", "implantacao", "o-que-voce-leva", "evidencias", "perguntas", "diagnostico"];
 const Arrow = () => <Icon name="arrow" size={16} />;
 
 export default function AgenciasPage() {
@@ -38,13 +39,15 @@ export default function AgenciasPage() {
               <div className="kicker">{hero.kicker}</div>
               <h1>{hero.title}</h1>
               <p className="lead">{hero.lead}</p>
-              <div className="acts">
-                <a className="btn" href="#diagnostico" data-cta="hero">{hero.cta} <Arrow /></a>
-                <a className="btn ghost" href="#como-funciona" data-cta="hero_fluxo">{hero.secondary}</a>
-              </div>
-              <p className="micro">{hero.micro}</p>
+              <ul className="offer">{hero.offer.map((o) => <li key={o}>{o}</li>)}</ul>
+              <div className="acts"><a className="btn ghost" href="#como-funciona" data-cta="hero_fluxo">{hero.secondary} <Arrow /></a></div>
             </div>
-            <HeroOS />
+            <div className="hcard" id="agendar">
+              <h2>{hero.formTitle}</h2>
+              <p>{hero.micro}</p>
+              <LeadForm location="hero" compact />
+            </div>
+            <div className="heroshot"><HeroOS /></div>
           </div>
         </header>
 
@@ -60,7 +63,7 @@ export default function AgenciasPage() {
             <div className="grid">
               <ChaosToggle />
               <div>
-                <div className="pains">{pains.map((p) => <div key={p.t}><Icon name={p.icon} /><b>{p.t}</b><span>{p.d}</span></div>)}</div>
+                <Signals />
                 <p className="turn">O <strong>Mosaico OS</strong> conecta as etapas da operação para que sua equipe tenha mais visibilidade e foco no que realmente exige decisões humanas.</p>
               </div>
             </div>
@@ -125,6 +128,24 @@ export default function AgenciasPage() {
           </div>
         </section>
 
+        <section className="band light alt takes" id="o-que-voce-leva">
+          <div className="wrap">
+            <div className="kicker">Diagnóstico</div>
+            <h2>O que você leva<br />do diagnóstico.</h2>
+            <p className="lead">Uma conversa objetiva sobre a sua operação, com material para decidir, mesmo que você não contrate agora.</p>
+            <div className="tk">
+              {takeaways.map((t, i) => (
+                <article key={t.t} className={t.wide ? "w" : undefined}>
+                  <span className="n">{i + 1} de {takeaways.length}</span><h3>{t.t}</h3><p>{t.d}</p>
+                  {t.kind === "rows" && <div className="mini"><div>Clientes ativos<i>sua carteira</i></div><div>Peças por mês<i>seu volume</i></div><div>Ciclos de aprovação<i>por peça</i></div></div>}
+                  {t.kind === "rank" && <div className="rk">{([["Aprovações", 92], ["Revisões", 74], ["Briefings", 58], ["Relatórios", 40]] as const).map(([l, v]) => <div key={l}><span>{l}</span><s style={{ width: `${v}%` }} /></div>)}<p className="note">Exemplo ilustrativo</p></div>}
+                </article>
+              ))}
+            </div>
+            <div style={{ marginTop: 32 }}><a className="btn" href="#diagnostico" data-cta="o_que_voce_leva">{finalCta.submit}</a></div>
+          </div>
+        </section>
+
         <section className="band ev" id="evidencias">
           <div className="wrap">
             <div className="kicker">Evidências</div>
@@ -166,7 +187,7 @@ export default function AgenciasPage() {
               <p className="lead">{finalCta.lead}</p>
               <ul>{finalCta.bullets.map((b) => <li key={b}><Icon name="tick" size={16} />{b}</li>)}</ul>
             </div>
-            <LeadForm />
+            <LeadForm location="final" />
           </div>
         </section>
       </main>

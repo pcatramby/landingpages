@@ -419,3 +419,50 @@ footer .sig{color:var(--mute)}
   .thanks .next li::before{content:counter(n);grid-row:span 2;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--or-soft);color:var(--or);font-weight:600}
   .thanks .next b{color:var(--ink);font-family:var(--head);font-size:18px}
 }
+
+@layer components {
+/* hero form */
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+@media(min-width:1040px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start;column-gap:56px}.hero .heroshot{grid-column:1/-1}}
+.offer{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px;color:var(--ink);font-size:15.5px}
+.offer li{display:flex;gap:12px;align-items:center}
+.offer li::before{content:"";width:18px;height:18px;flex:none;border-radius:6px;background:var(--or-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='none' stroke='%23FF5A1F' stroke-width='2'%3E%3Cpath d='M1.5 5.2l2.3 2.3L8.5 2.5'/%3E%3C/svg%3E") center no-repeat}
+.hcard{position:relative;background:linear-gradient(180deg,#161616,#111);border:1px solid var(--line2);border-radius:24px;padding:clamp(20px,2.6vw,32px);box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,90,31,.08)}
+.hcard h2{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}
+.hcard>p{color:var(--mute);font-size:15px;margin:8px 0 20px}
+form.compact{background:none;border:0;padding:0;gap:12px}
+form.compact .f label{font-size:13px;margin-bottom:6px}
+form.compact .f input,form.compact .f select{min-height:46px}
+form.compact .btn{min-height:52px;font-size:16px}
+form.compact .cons{font-size:12.5px}
+/* sinais */
+.plbl{font-size:14px;font-weight:500;color:var(--l-mute);margin-bottom:8px}
+.pains button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 14px;padding:18px 12px 18px 0;border-bottom:1px solid var(--l-line);width:100%;border-radius:4px;transition:background .2s}
+.pains button:hover{background:#FAFAFA}
+.pains button:focus-visible{outline:2px solid var(--or-d);outline-offset:2px}
+.pains .bx{grid-row:span 2;width:22px;height:22px;margin-top:2px;border-radius:7px;border:1.5px solid #D4D4D8;display:grid;place-items:center;color:transparent;transition:all .2s}
+.pains .bx svg{color:inherit}
+.pains .bx svg{color:inherit}
+.pains button[aria-checked=true] .bx{background:var(--or-d);border-color:var(--or-d);color:#fff}
+.pains button[aria-checked=true] b{color:var(--or-d)}
+.pains b{font:600 18px/1.3 var(--head)}
+.pains span.d{color:var(--l-mute);font-size:15px}
+.ptally{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:20px;padding:16px 18px;border-radius:16px;background:var(--l-ink);color:#fff}
+.ptally[hidden]{display:none}
+.ptally span{font-size:15px}
+.ptally .btn{min-height:44px;font-size:14px;padding:0 18px}
+/* o que voce leva */
+.tk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:48px}
+.tk article{grid-column:span 2;background:#fff;border:1px solid var(--l-line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.tk article.w{grid-column:span 3}
+.tk .n{font:600 13px var(--body);color:var(--or-d)}
+.tk p{color:var(--l-mute);font-size:15px}
+.tk .mini{margin-top:auto;padding-top:14px;display:grid;gap:6px;font-size:13px;color:var(--l-mute)}
+.tk .mini div{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:8px;background:var(--l-bg2)}
+.tk .mini i{font-style:normal;color:var(--l-ink);font-weight:500}
+.tk .rk{display:grid;gap:7px;margin-top:auto;padding-top:14px}
+.tk .rk div{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);align-items:center;gap:10px;font-size:13px;color:var(--l-mute)}
+.tk .rk s{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--or-d),#FF8A5C);text-decoration:none}
+@media(max-width:980px){.tk article,.tk article.w{grid-column:span 3}}
+@media(max-width:640px){.tk{grid-template-columns:minmax(0,1fr)}.tk article,.tk article.w{grid-column:auto}}
+}

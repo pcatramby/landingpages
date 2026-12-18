@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type FormEvent } from "react";
-import { bottlenecks, clientRanges, finalCta } from "@/content/agencias";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { SIGNALS_EVENT, type SignalsDetail } from "./Signals";
+import { bottlenecks, clientRanges, finalCta, hero } from "@/content/agencias";
 import { captureAttribution, readCookie } from "@/lib/attribution";
 import { CONSENT_TEXT_VERSION, digits, validateLead, type FieldErrors, type LeadInput } from "@/lib/lead";
 import { site } from "@/lib/site";
@@ -20,7 +21,19 @@ const maskPhone = (v: string) => {
 
 type Status = { kind: "demo" | "err"; text: string; payload?: string } | null;
 
-export function LeadForm() {
+export function LeadForm({ location = "final", compact = false }: { location?: "hero" | "final"; compact?: boolean }) {
+  const k = `${location}_`;
+  const [gargalo, setGargalo] = useState("");
+  const signals = useRef<string[]>([]);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<SignalsDetail>).detail;
+      signals.current = d.signals;
+      if (d.gargalo) setGargalo((g) => g || d.gargalo!);
+    };
+    window.addEventListener(SIGNALS_EVENT, on);
+    return () => window.removeEventListener(SIGNALS_EVENT, on);
+  }, []);
   const router = useRouter();
   const t0 = useRef(0);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -32,7 +45,7 @@ export function LeadForm() {
   const onFocus = () => {
     if (t0.current) return;
     t0.current = Date.now();
-    track("form_start", { page_type: "agencias", form_id: FORM_ID });
+    track("form_start", { page_type: "agencias", form_id: FORM_ID, form_location: location });
   };
 
   const collect = (form: HTMLFormElement): Partial<LeadInput> => {
@@ -54,6 +67,8 @@ export function LeadForm() {
       marketing_consent: Boolean(consent?.marketing),
       fbp: readCookie("_fbp"),
       fbc: readCookie("_fbc"),
+      sinais: signals.current,
+      form_location: location,
     };
   };
 
@@ -70,7 +85,7 @@ export function LeadForm() {
       first?.focus();
       return;
     }
-    track("form_submit_attempt", { page_type: "agencias", form_id: FORM_ID });
+    track("form_submit_attempt", { page_type: "agencias", form_id: FORM_ID, form_location: location });
 
     if (!site.leadsEnabled) {
       const { nome, whatsapp, email, website, elapsed_ms, ...rest } = lead;
@@ -92,7 +107,7 @@ export function LeadForm() {
         throw new Error(data.error || String(res.status));
       }
       if (!data.discarded) {
-        track("generate_lead", { page_type: "agencias", form_id: FORM_ID, event_id: data.event_id, clientes_ativos: lead.porte, gargalo: lead.desafio });
+        track("generate_lead", { page_type: "agencias", form_id: FORM_ID, form_location: location, event_id: data.event_id, clientes_ativos: lead.porte, gargalo: lead.desafio });
       }
       try { sessionStorage.setItem("mosaico_lead_ok", "agencias"); } catch {}
       router.push("/obrigado");
@@ -108,31 +123,42 @@ export function LeadForm() {
   const bad = (k: keyof FieldErrors) => (errors[k] ? "f bad" : "f");
 
   return (
-    <form id="leadForm" noValidate onSubmit={onSubmit} onFocus={onFocus} onChange={(e) => recheck(e.currentTarget)}>
-      <div className={bad("nome")}><label htmlFor="f_nome">Nome</label><input id="f_nome" name="nome" autoComplete="name" aria-invalid={!!errors.nome} /><div className="er">{errors.nome}</div></div>
-      <div className={bad("empresa")}><label htmlFor="f_agencia">Nome da agência</label><input id="f_agencia" name="agencia" autoComplete="organization" aria-invalid={!!errors.empresa} /><div className="er">{errors.empresa}</div></div>
-      <div className={bad("whatsapp")}><label htmlFor="f_whats">WhatsApp</label><input id="f_whats" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 90000-0000" value={phone} onChange={(e) => setPhone(maskPhone(e.target.value))} aria-invalid={!!errors.whatsapp} /><div className="er">{errors.whatsapp}</div></div>
-      <div className={bad("email")}><label htmlFor="f_email">E-mail</label><input id="f_email" name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} /><div className="er">{errors.email}</div></div>
-      <div className={`${bad("porte")} full`} role="radiogroup" aria-labelledby="l_cli">
-        <label id="l_cli">Clientes ativos</label>
-        <div className="seg">{clientRanges.map((r) => <label key={r}><input type="radio" name="clientes" value={r} /><span>{r.replace("-", "–")}</span></label>)}</div>
-        <div className="er">{errors.porte}</div>
-      </div>
-      <div className={`${bad("desafio")} full`}>
-        <label htmlFor="f_gargalo">Principal gargalo operacional</label>
-        <select id="f_gargalo" name="gargalo" defaultValue="" aria-invalid={!!errors.desafio}>
+    <form id={`${location}Form`} className={compact ? "compact" : undefined} noValidate onSubmit={onSubmit} onFocus={onFocus} onChange={(e) => recheck(e.currentTarget)}>
+      <div className={bad("nome")}><label htmlFor={k + "f_nome"}>Nome</label><input id={k + "f_nome"} name="nome" autoComplete="name" aria-invalid={!!errors.nome} /><div className="er">{errors.nome}</div></div>
+      <div className={bad("empresa")}><label htmlFor={k + "f_agencia"}>Nome da agência</label><input id={k + "f_agencia"} name="agencia" autoComplete="organization" aria-invalid={!!errors.empresa} /><div className="er">{errors.empresa}</div></div>
+      <div className={bad("whatsapp")}><label htmlFor={k + "f_whats"}>WhatsApp</label><input id={k + "f_whats"} name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 90000-0000" value={phone} onChange={(e) => setPhone(maskPhone(e.target.value))} aria-invalid={!!errors.whatsapp} /><div className="er">{errors.whatsapp}</div></div>
+      <div className={bad("email")}><label htmlFor={k + "f_email"}>E-mail</label><input id={k + "f_email"} name="email" type="email" autoComplete="email" aria-invalid={!!errors.email} /><div className="er">{errors.email}</div></div>
+      {compact ? (
+        <div className={bad("porte")}>
+          <label htmlFor={k + "f_cli"}>Clientes ativos</label>
+          <select id={k + "f_cli"} name="clientes" defaultValue="" aria-invalid={!!errors.porte}>
+            <option value="">Selecione</option>
+            {clientRanges.map((r) => <option key={r} value={r}>{r.replace("-", "–")} clientes</option>)}
+          </select>
+          <div className="er">{errors.porte}</div>
+        </div>
+      ) : (
+        <div className={`${bad("porte")} full`} role="radiogroup" aria-labelledby={k + "l_cli"}>
+          <label id={k + "l_cli"}>Clientes ativos</label>
+          <div className="seg">{clientRanges.map((r) => <label key={r}><input type="radio" name="clientes" value={r} /><span>{r.replace("-", "–")}</span></label>)}</div>
+          <div className="er">{errors.porte}</div>
+        </div>
+      )}
+      <div className={compact ? bad("desafio") : `${bad("desafio")} full`}>
+        <label htmlFor={k + "f_gargalo"}>{compact ? "Principal gargalo" : "Principal gargalo operacional"}</label>
+        <select id={k + "f_gargalo"} name="gargalo" value={gargalo} onChange={(e) => setGargalo(e.target.value)} aria-invalid={!!errors.desafio}>
           <option value="">Selecione</option>
           {bottlenecks.map((b) => <option key={b}>{b}</option>)}
         </select>
         <div className="er">{errors.desafio}</div>
       </div>
-      <div className="hp" aria-hidden="true"><label htmlFor="f_site">Site</label><input id="f_site" name="website" tabIndex={-1} autoComplete="off" /></div>
+      <div className="hp" aria-hidden="true"><label htmlFor={k + "f_site"}>Site</label><input id={k + "f_site"} name="website" tabIndex={-1} autoComplete="off" /></div>
       <div className={`${bad("consentimento")} full`}>
-        <label className="cons"><input type="checkbox" id="f_cons" name="consentimento" /><span>Concordo em receber o contato da Mosaico pelo WhatsApp ou e-mail informados para tratar do diagnóstico, conforme a <Link href={site.privacyPath}>Política de Privacidade</Link>.</span></label>
+        <label className="cons"><input type="checkbox" id={k + "f_cons"} name="consentimento" /><span>Concordo em receber o contato da Mosaico pelo WhatsApp ou e-mail informados para tratar do diagnóstico, conforme a <Link href={site.privacyPath}>Política de Privacidade</Link>.</span></label>
         <div className="er">{errors.consentimento}</div>
       </div>
-      <div className="full"><button className="btn" type="submit" disabled={sending}>{sending ? "Enviando…" : finalCta.submit}</button></div>
-      <p className="priv full">Seus dados são usados apenas para este contato. Você pode pedir a exclusão a qualquer momento.</p>
+      <div className="full"><button className="btn" type="submit" disabled={sending}>{sending ? "Enviando…" : compact ? hero.cta : finalCta.submit}</button></div>
+      {!compact && <p className="priv full">Seus dados são usados apenas para este contato. Você pode pedir a exclusão a qualquer momento.</p>}
       {status && (
         <div className={`msg show ${status.kind}`} role="status">
           {status.kind === "demo" && <b>Modo demonstração. </b>}
