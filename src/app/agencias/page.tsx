@@ -8,9 +8,10 @@ import { Calculator } from "@/components/agencias/Calculator";
 import { LeadForm } from "@/components/agencias/LeadForm";
 import { Signals } from "@/components/agencias/Signals";
 import { PageTracking } from "@/components/tracking/PageTracking";
+import { LeadBot } from "@/components/site/LeadBot";
 import { FaqList } from "@/components/site/FaqList";
 import {
-  cases, contracting, controls, faq, finalCta, hero, implementation, indicators, modules, outcomes, strip, takeaways,
+  bot, cases, contracting, controls, faq, finalCta, hero, implementation, indicators, modules, outcomes, strip, takeaways,
 } from "@/content/agencias";
 import { isPreview } from "@/lib/site";
 
@@ -193,6 +194,7 @@ export default function AgenciasPage() {
       </main>
 
       <Footer />
+      <LeadBot cfg={bot} />
       <PageTracking page="agencias" sections={SECTIONS} formId="diagnostico" preview={isPreview} cta={hero.cta} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "FAQPage",

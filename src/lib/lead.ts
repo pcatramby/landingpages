@@ -19,7 +19,7 @@ export type LeadInput = {
   fbp?: string; fbc?: string;
   marketing_consent?: boolean;
   sinais?: string[];        // sinais marcados no autodiagnóstico
-  form_location?: "hero" | "final";
+  form_location?: "hero" | "final" | "bot";
 };
 
 export const digits = (v: string) => v.replace(/\D/g, "");

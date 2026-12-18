@@ -131,3 +131,16 @@ export const finalCta = {
   ],
   submit: "Solicitar diagnóstico comercial",
 };
+
+/** Assistente de cadastro (LeadBot). */
+export const bot = {
+  page: "empresas" as const,
+  formId: "diagnostico",
+  teaser: "Oi! Quer descobrir onde sua empresa está perdendo oportunidades? Eu monto seu pedido de diagnóstico comercial em menos de 1 minuto.",
+  orgLabel: "da empresa",
+  orgAsk: "Qual é o nome da sua empresa?",
+  desafioAsk: "Hoje, qual é o principal desafio comercial?",
+  desafios: challenges,
+  porteAsk: "Quantas pessoas formam a equipe comercial?",
+  portes: teamSizes.map((t) => ({ value: t, label: t === "Só eu" ? t : `${t} pessoas` })),
+};

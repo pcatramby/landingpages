@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     porte: input.porte,
     desafio: input.desafio,
     sinais: Array.isArray(input.sinais) ? input.sinais.filter((x): x is string => typeof x === "string").slice(0, 10).map((x) => x.slice(0, 80)) : [],
-    formulario: input.form_location === "hero" ? "hero" : "final",
+    formulario: input.form_location === "hero" || input.form_location === "bot" ? input.form_location : "final",
     consentimento: true,
     consentimento_versao: CONSENT_TEXT_VERSION,
     consentimento_marketing_cookies: Boolean(input.marketing_consent),

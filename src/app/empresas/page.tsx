@@ -8,9 +8,10 @@ import { FlowEmpresas } from "@/components/empresas/Flow";
 import { SimulatorEmpresas } from "@/components/empresas/Simulator";
 import { LeadFormEmpresas } from "@/components/empresas/LeadForm";
 import { PageTracking } from "@/components/tracking/PageTracking";
+import { LeadBot } from "@/components/site/LeadBot";
 import { FaqList } from "@/components/site/FaqList";
 import {
-  cases, compareWith, contracting, controls, destinations, faq, finalCta, hero, implementation, indicators, solutions, sources, strip, takeaways,
+  bot, cases, compareWith, contracting, controls, destinations, faq, finalCta, hero, implementation, indicators, solutions, sources, strip, takeaways,
 } from "@/content/empresas";
 import { isPreview } from "@/lib/site";
 
@@ -241,6 +242,7 @@ export default function EmpresasPage() {
       </main>
 
       <Footer />
+      <LeadBot cfg={bot} />
       <PageTracking page="empresas" sections={SECTIONS} formId="diagnostico" preview={isPreview} cta={hero.cta} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org", "@type": "FAQPage",

@@ -139,3 +139,16 @@ export const takeaways = [
   { t: "Estimativa de capacidade", d: "A simulação de horas liberadas refeita com os números reais da sua agência.", wide: false, kind: "" },
   { t: "Escopo e proposta", d: "Marcas, produção, contas de mídia, suporte e prazo de implantação definidos para a sua realidade.", wide: false, kind: "" },
 ] as const;
+
+/** Assistente de cadastro (LeadBot). */
+export const bot = {
+  page: "agencias" as const,
+  formId: "diagnostico",
+  teaser: "Oi! Quer ver onde a operação da sua agência pode ganhar tempo? Eu monto seu pedido de diagnóstico e demonstração em menos de 1 minuto.",
+  orgLabel: "da agência",
+  orgAsk: "Qual é o nome da sua agência?",
+  desafioAsk: "Hoje, qual é o maior gargalo da operação?",
+  desafios: bottlenecks,
+  porteAsk: "Quantos clientes ativos a agência atende hoje?",
+  portes: clientRanges.map((r) => ({ value: r, label: `${r.replace("-", "–")} clientes` })),
+};
