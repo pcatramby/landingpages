@@ -17,8 +17,7 @@ export const metadata: Metadata = {
 const COMPANY = {
   razaoSocial: "Mosaico Agência e Assessoria de Marketing Ltda (ME)",
   cnpj: "43.346.306/0001-07",
-  endereco: "",
-  emailPrivacidade: "", // canal do encarregado (DPO)
+  emailPrivacidade: "contato@mosaicomarketing.com.br", // canal do encarregado (DPO)
 };
 const UPDATED = "28 de dezembro de 2026";
 const P = ({ v, label }: { v: string; label: string }) => (v ? <>{v}</> : <mark className="pend">{label} (a preencher)</mark>);
@@ -36,7 +35,7 @@ export default function PrivacyPage() {
           <p>Esta política explica como a Mosaico trata os dados pessoais coletados em suas landing pages, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, “LGPD”).</p>
 
           <h2>1. Quem é o controlador</h2>
-          <p>O controlador dos dados é <P v={COMPANY.razaoSocial} label="Razão social" />, inscrita no CNPJ sob o nº <P v={COMPANY.cnpj} label="CNPJ" />, com sede em <P v={COMPANY.endereco} label="Endereço" /> (“Mosaico”). Dúvidas e solicitações sobre dados pessoais podem ser enviadas ao encarregado pelo e-mail <P v={COMPANY.emailPrivacidade} label="E-mail do encarregado" />.</p>
+          <p>O controlador dos dados é <P v={COMPANY.razaoSocial} label="Razão social" />, inscrita no CNPJ sob o nº <P v={COMPANY.cnpj} label="CNPJ" /> (“Mosaico”). Dúvidas e solicitações sobre dados pessoais podem ser enviadas ao encarregado pelo e-mail <P v={COMPANY.emailPrivacidade} label="E-mail do encarregado" />.</p>
 
           <h2>2. Quais dados coletamos</h2>
           <ul>
