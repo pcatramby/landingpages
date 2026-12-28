@@ -82,6 +82,15 @@ export function LeadBot({ cfg }: { cfg: BotConfig }) {
 
   useEffect(() => { document.documentElement.classList.toggle("bot-open", open); }, [open]);
 
+  // Sem conversa iniciada, recolhe para o lançador quando um formulário da página entra na tela (não cobre o formulário).
+  useEffect(() => {
+    if (!open || step !== "intro") return;
+    const els = ["agendar", cfg.formId].map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) setOpen(false); }, { threshold: 0.3 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [open, step, cfg.formId]);
+
   const say = useCallback((texts: string[], next?: Step) => {
     const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTyping(true);

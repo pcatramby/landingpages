@@ -15,12 +15,12 @@ export const metadata: Metadata = {
  * Texto preliminar: requer revisão jurídica.
  */
 const COMPANY = {
-  razaoSocial: "", // ex.: Razão social Ltda.
-  cnpj: "",
+  razaoSocial: "Mosaico Agência e Assessoria de Marketing Ltda (ME)",
+  cnpj: "43.346.306/0001-07",
   endereco: "",
   emailPrivacidade: "", // canal do encarregado (DPO)
 };
-const UPDATED = "15 de dezembro de 2026";
+const UPDATED = "28 de dezembro de 2026";
 const P = ({ v, label }: { v: string; label: string }) => (v ? <>{v}</> : <mark className="pend">{label} (a preencher)</mark>);
 
 export default function PrivacyPage() {
