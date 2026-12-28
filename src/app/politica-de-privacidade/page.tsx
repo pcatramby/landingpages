@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           <p>Não usamos seus dados para decisões automatizadas que afetem seus interesses e não vendemos dados pessoais.</p>
 
           <h2>4. Com quem compartilhamos</h2>
-          <p>Compartilhamos dados apenas com prestadores que nos ajudam a operar as páginas e o atendimento, sob contrato e na medida necessária: provedores de hospedagem, de automação de processos e de gestão de relacionamento com clientes (CRM). Com sua autorização de cookies, dados de navegação e de conversão são tratados por Google (Tag Manager, Analytics e Ads) e Meta (Pixel e Conversions API), conforme as políticas dessas empresas. Também podemos compartilhar dados quando exigido por lei ou autoridade competente.</p>
+          <p>Compartilhamos dados apenas com prestadores que nos ajudam a operar as páginas e o atendimento, sob contrato e na medida necessária: provedores de hospedagem, de automação de processos e de gestão de relacionamento com clientes (CRM). Com sua autorização de cookies, dados de navegação e de conversão são tratados por Google (Tag Manager, Analytics e Ads) e Meta (Pixel e Conversions API), conforme as políticas dessas empresas. Com a sua autorização de cookies de marketing, quando você envia o formulário, o e-mail e o telefone informados são enviados à Meta de forma codificada (hash), para medir os resultados dos anúncios; a Meta não recebe esses dados em texto aberto. Também podemos compartilhar dados quando exigido por lei ou autoridade competente.</p>
 
           <h2>5. Transferência internacional</h2>
           <p>Alguns prestadores podem armazenar ou processar dados fora do Brasil. Nesses casos, adotamos as salvaguardas previstas no art. 33 da LGPD, como cláusulas contratuais adequadas.</p>
